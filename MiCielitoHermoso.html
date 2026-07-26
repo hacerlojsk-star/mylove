@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>6 Meses en el cielo a tu lado 💙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #fce4d6 0%, #fdebd0 30%, #fadbd8 60%, #e8daef 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', sans-serif;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* ÁRBOL DE SAKURA FRONDOSO */
+        .sakura-tree {
+            position: fixed;
+            right: 10px;
+            top: 0px;
+            width: 420px;
+            height: 580px;
+            z-index: 0;
+            pointer-events: none;
+            animation: treeSway 10s ease-in-out infinite;
+            transform-origin: bottom center;
+            opacity: 0.88;
+        }
+
+        @keyframes treeSway {
+            0%, 100% { transform: rotate(0deg); }
+            30% { transform: rotate(2deg); }
+            60% { transform: rotate(-1.5deg); }
+        }
+
+        /* 20 PÉTALOS CAYENDO */
+        .petal {
+            position: fixed;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0;
+            animation: petalFall linear infinite;
+        }
+
+        .petal svg { width: 16px; height: 16px; }
+
+        @keyframes petalFall {
+            0% { transform: translateY(-100px) rotate(0deg) scale(0.4); opacity: 0; }
+            10% { opacity: 0.8; }
+            80% { opacity: 0.5; }
+            100% { transform: translateY(105vh) rotate(480deg) scale(0.1); opacity: 0; }
+        }
+
+        .petal:nth-child(1) { right: 22%; animation-duration: 7s; animation-delay: 0s; }
+        .petal:nth-child(2) { right: 30%; animation-duration: 9s; animation-delay: 0.8s; }
+        .petal:nth-child(3) { right: 15%; animation-duration: 8s; animation-delay: 1.5s; }
+        .petal:nth-child(4) { right: 38%; animation-duration: 10s; animation-delay: 2.2s; }
+        .petal:nth-child(5) { right: 18%; animation-duration: 7.5s; animation-delay: 0.5s; }
+        .petal:nth-child(6) { right: 25%; animation-duration: 8.5s; animation-delay: 3s; }
+        .petal:nth-child(7) { right: 35%; animation-duration: 9.5s; animation-delay: 4s; }
+        .petal:nth-child(8) { right: 12%; animation-duration: 7s; animation-delay: 2s; }
+        .petal:nth-child(9) { right: 40%; animation-duration: 8s; animation-delay: 1s; }
+        .petal:nth-child(10) { right: 20%; animation-duration: 9s; animation-delay: 5s; }
+        .petal:nth-child(11) { right: 28%; animation-duration: 6.5s; animation-delay: 3.5s; }
+        .petal:nth-child(12) { right: 16%; animation-duration: 8.5s; animation-delay: 4.5s; }
+        .petal:nth-child(13) { right: 33%; animation-duration: 7.8s; animation-delay: 1.8s; }
+        .petal:nth-child(14) { right: 10%; animation-duration: 9.2s; animation-delay: 5.5s; }
+        .petal:nth-child(15) { right: 42%; animation-duration: 6.8s; animation-delay: 2.8s; }
+        .petal:nth-child(16) { right: 24%; animation-duration: 8.2s; animation-delay: 6s; }
+        .petal:nth-child(17) { right: 36%; animation-duration: 7.2s; animation-delay: 0.3s; }
+        .petal:nth-child(18) { right: 14%; animation-duration: 9.8s; animation-delay: 3.2s; }
+        .petal:nth-child(19) { right: 26%; animation-duration: 6.3s; animation-delay: 4.8s; }
+        .petal:nth-child(20) { right: 19%; animation-duration: 8.8s; animation-delay: 1.2s; }
+
+        /* FLORECITA MÁGICA */
+        .flor-magica {
+            position: fixed;
+            bottom: -120px;
+            right: 55px;
+            width: 75px;
+            height: 75px;
+            z-index: 5;
+            pointer-events: none;
+            opacity: 0;
+            transform: scale(0) rotate(0deg);
+            transition: all 1.2s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+            filter: drop-shadow(0 0 20px rgba(138, 43, 226, 0.45));
+        }
+
+        .flor-magica.visible {
+            opacity: 1;
+            transform: scale(1) rotate(360deg);
+            bottom: 25px;
+            animation: florFlota 3s ease-in-out infinite;
+        }
+
+        @keyframes florFlota {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(8deg); }
+        }
+
+        /* CARTA PRINCIPAL */
+        .carta {
+            background: rgba(255, 245, 238, 0.75);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 35px 30px;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            border: 2px solid rgba(255,255,255,0.9);
+            max-height: 85vh;
+            overflow-y: auto;
+            scroll-behavior: smooth;
+        }
+
+        .carta::-webkit-scrollbar { width: 6px; }
+        .carta::-webkit-scrollbar-track { background: transparent; }
+        .carta::-webkit-scrollbar-thumb { background: #e8c9a0; border-radius: 10px; }
+
+        .titulo {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            color: #d4845a;
+            margin-bottom: 0;
+            text-shadow: 2px 2px 0 rgba(255,255,255,0.8);
+            line-height: 1.2;
+        }
+
+        .corazon-titulo { font-size: 1.8rem; display: block; margin-bottom: 8px; }
+
+        .pinguino-container {
+            position: relative;
+            width: 370px;
+            height: 350px;
+            margin: 0 auto;
+        }
+
+        .pinguino-svg {
+            width: 100%;
+            height: 100%;
+            animation: float-gentle 5s ease-in-out infinite;
+            filter: drop-shadow(0 10px 18px rgba(0,0,0,0.12));
+        }
+
+        @keyframes float-gentle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* 12 CORAZONES FLOTANTES */
+        .hearts-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0; left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart-float {
+            position: absolute;
+            opacity: 0;
+            animation: floatUpHeart 6s ease-in infinite;
+        }
+
+        .heart-float:nth-child(1) { left: -4%; bottom: 45%; animation-delay: 0s; }
+        .heart-float:nth-child(2) { left: 90%; bottom: 40%; animation-delay: 1s; }
+        .heart-float:nth-child(3) { left: 3%; bottom: 22%; animation-delay: 2s; }
+        .heart-float:nth-child(4) { left: 80%; bottom: 15%; animation-delay: 3s; }
+        .heart-float:nth-child(5) { left: 10%; bottom: 5%; animation-delay: 4s; }
+        .heart-float:nth-child(6) { left: 94%; bottom: 3%; animation-delay: 1.5s; }
+        .heart-float:nth-child(7) { left: 50%; bottom: 52%; animation-delay: 2.5s; }
+        .heart-float:nth-child(8) { left: 38%; bottom: 0%; animation-delay: 5s; }
+        .heart-float:nth-child(9) { left: 70%; bottom: 35%; animation-delay: 3.5s; }
+        .heart-float:nth-child(10) { left: 20%; bottom: 15%; animation-delay: 4.5s; }
+        .heart-float:nth-child(11) { left: 55%; bottom: 25%; animation-delay: 1.8s; }
+        .heart-float:nth-child(12) { left: 85%; bottom: 20%; animation-delay: 5.5s; }
+
+        .heart-float svg { width: 18px; height: 18px; }
+
+        @keyframes floatUpHeart {
+            0% { transform: translateY(0) scale(0.5); opacity: 0; }
+            25% { opacity: 0.65; transform: scale(1); }
+            75% { opacity: 0.4; }
+            100% { transform: translateY(-250px) scale(0.3); opacity: 0; }
+        }
+
+        /* SECCIONES REVELABLES */
+        .seccion-revelable {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease-out;
+            margin-top: 15px;
+        }
+
+        .seccion-revelable.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .mensaje-wrapper {
+            position: relative;
+            margin-top: 20px;
+            padding-right: 65px;
+        }
+
+        .mensaje {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 30px;
+            padding: 30px 22px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+            border: 2px solid #e8c9a0;
+            color: #3a3a3a;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.45rem;
+            line-height: 1.8;
+            text-align: left;
+            word-wrap: break-word;
+            position: relative;
+            z-index: 2;
+        }
+
+        .mensaje p { margin-bottom: 14px; }
+
+        .detalle-card {
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            padding: 20px 18px;
+            margin-top: 15px;
+            border: 1.5px solid #e0c8f0;
+            text-align: left;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            color: #5a4a6a;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .detalle-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #9b59b6, #4A9EC8);
+            border-radius: 2px 0 0 2px;
+        }
+
+        .detalle-card .icono { font-size: 1.8rem; margin-right: 8px; }
+
+        .firma { text-align: right; margin-top: 20px; font-size: 1.5rem; color: #d4845a; }
+        .fecha { margin-top: 25px; font-family: 'Segoe UI', sans-serif; font-size: 0.85rem; color: #c49a7c; letter-spacing: 3px; }
+
+        .corazon-sello {
+            position: absolute;
+            bottom: -22px; right: 20px;
+            font-size: 30px;
+            background: white;
+            border-radius: 50%;
+            padding: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            z-index: 5;
+        }
+
+        .botella-deco {
+            position: absolute;
+            right: -5px; bottom: 40px;
+            width: 72px; height: 180px;
+            z-index: 1;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.12));
+            pointer-events: none;
+        }
+
+        .scroll-hint {
+            text-align: center;
+            color: #c49a7c;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.1rem;
+            margin-top: 5px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(8px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ÁRBOL DE SAKURA -->
+    <div class="sakura-tree">
+        <svg viewBox="0 0 420 580" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="sakuraPink" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#FFD6E0"/><stop offset="50%" stop-color="#FFB7C5"/><stop offset="100%" stop-color="#F8A0B8"/>
+                </radialGradient>
+                <radialGradient id="sakuraDark" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#F8A0B8"/><stop offset="100%" stop-color="#E87890"/>
+                </radialGradient>
+                <filter id="treeGlow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <path d="M 250 580 Q 240 440 235 330 Q 230 250 250 180 Q 260 250 265 330 Q 270 440 260 580 Z" fill="#5C3A2E"/>
+            <path d="M 240 400 Q 200 330 160 270" stroke="#5C3A2E" stroke-width="14" stroke-linecap="round" fill="none"/>
+            <path d="M 260 360 Q 310 290 350 260" stroke="#5C3A2E" stroke-width="12" stroke-linecap="round" fill="none"/>
+            <path d="M 235 440 Q 190 380 130 340" stroke="#5C3A2E" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <path d="M 265 310 Q 320 250 370 220" stroke="#5C3A2E" stroke-width="11" stroke-linecap="round" fill="none"/>
+            <path d="M 242 280 Q 210 220 180 180" stroke="#5C3A2E" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path d="M 252 250 Q 280 200 310 170" stroke="#5C3A2E" stroke-width="9" stroke-linecap="round" fill="none"/>
+            <path d="M 238 470 Q 200 420 150 390" stroke="#5C3A2E" stroke-width="8" stroke-linecap="round" fill="none"/>
+            <path d="M 180 310 Q 150 280 120 270" stroke="#6B4535" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M 310 285 Q 340 260 370 255" stroke="#6B4535" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M 160 350 Q 130 330 100 325" stroke="#6B4535" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M 335 300 Q 365 280 390 275" stroke="#6B4535" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <circle cx="118" cy="268" r="24" fill="url(#sakuraPink)" filter="url(#treeGlow)" opacity="0.88"/>
+            <circle cx="98" cy="280" r="20" fill="url(#sakuraDark)" opacity="0.82"/>
+            <circle cx="138" cy="275" r="19" fill="url(#sakuraPink)" opacity="0.78"/>
+            <circle cx="108" cy="298" r="17" fill="url(#sakuraDark)" opacity="0.72"/>
+            <circle cx="370" cy="253" r="22" fill="url(#sakuraPink)" filter="url(#treeGlow)" opacity="0.88"/>
+            <circle cx="390" cy="268" r="19" fill="url(#sakuraDark)" opacity="0.82"/>
+            <circle cx="98" cy="323" r="20" fill="url(#sakuraPink)" filter="url(#treeGlow)" opacity="0.85"/>
+            <circle cx="80" cy="338" r="17" fill="url(#sakuraDark)" opacity="0.78"/>
+            <circle cx="178" cy="178" r="24" fill="url(#sakuraPink)" filter="url(#treeGlow)" opacity="0.9"/>
+            <circle cx="195" cy="165" r="20" fill="url(#sakuraDark)" opacity="0.85"/>
+            <circle cx="310" cy="168" r="22" fill="url(#sakuraPink)" filter="url(#treeGlow)" opacity="0.9"/>
+            <circle cx="328" cy="180" r="18" fill="url(#sakuraDark)" opacity="0.82"/>
+            <circle cx="148" cy="250" r="18" fill="url(#sakuraPink)" opacity="0.82"/>
+            <circle cx="340" cy="238" r="17" fill="url(#sakuraDark)" opacity="0.78"/>
+            <circle cx="145" cy="388" r="16" fill="url(#sakuraPink)" opacity="0.8"/>
+            <circle cx="210" cy="210" r="16" fill="url(#sakuraPink)" opacity="0.8"/>
+            <circle cx="280" cy="200" r="15" fill="url(#sakuraDark)" opacity="0.78"/>
+        </svg>
+    </div>
+
+    <!-- 20 PÉTALOS -->
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6" ry="8" fill="#FFD6E0" opacity="0.8" transform="rotate(25,8,8)"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6" ry="8" fill="#FFB7C5" opacity="0.75" transform="rotate(-15,8,8)"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="5" ry="7" fill="#F8A0B8" opacity="0.7" transform="rotate(45,8,8)"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6" ry="8" fill="#FFD6E0" opacity="0.75" transform="rotate(-35,8,8)"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="5" ry="7" fill="#FFB7C5" opacity="0.8" transform="rotate(10,8,8)"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6" ry="8" fill="#F8A0B8" opacity="0.7" transform="rotate(55,8,8)"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="5" ry="7" fill="#FFD6E0" opacity="0.8" transform="rotate(-5,8,8)"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6" ry="8" fill="#FFB7C5" opacity="0.75" transform="rotate(30,8,8)"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="5" ry="7" fill="#F8A0B8" opacity="0.7" transform="rotate(-50,8,8)"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6" ry="8" fill="#FFD6E0" opacity="0.8" transform="rotate(20,8,8)"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="5" ry="7" fill="#FFB7C5" opacity="0.75" transform="rotate(-25,8,8)"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6" ry="8" fill="#F8A0B8" opacity="0.7" transform="rotate(40,8,8)"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="5" ry="7" fill="#FFD6E0" opacity="0.75" transform="rotate(-45,8,8)"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6" ry="8" fill="#FFB7C5" opacity="0.7" transform="rotate(15,8,8)"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="5" ry="7" fill="#F8A0B8" opacity="0.8" transform="rotate(-60,8,8)"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6" ry="8" fill="#FFD6E0" opacity="0.7" transform="rotate(35,8,8)"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="5" ry="7" fill="#FFB7C5" opacity="0.75" transform="rotate(-20,8,8)"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6" ry="8" fill="#F8A0B8" opacity="0.7" transform="rotate(50,8,8)"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="5" ry="7" fill="#FFD6E0" opacity="0.8" transform="rotate(-10,8,8)"/></svg></div>
+    <div class="petal"><svg viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="6" ry="8" fill="#FFB7C5" opacity="0.75" transform="rotate(28,8,8)"/></svg></div>
+
+    <!-- FLORECITA MÁGICA -->
+    <div class="flor-magica" id="florMagica">
+        <svg viewBox="0 0 70 70" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="florGrad" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#c39bd3"/><stop offset="50%" stop-color="#8e6bb8"/><stop offset="100%" stop-color="#5b8db8"/>
+                </radialGradient>
+                <filter id="florGlow"><feGaussianBlur stdDeviation="2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <ellipse cx="35" cy="15" rx="8" ry="15" fill="url(#florGrad)" filter="url(#florGlow)" opacity="0.9"/>
+            <ellipse cx="35" cy="55" rx="8" ry="15" fill="url(#florGrad)" filter="url(#florGlow)" opacity="0.9"/>
+            <ellipse cx="15" cy="35" rx="15" ry="8" fill="url(#florGrad)" filter="url(#florGlow)" opacity="0.9"/>
+            <ellipse cx="55" cy="35" rx="15" ry="8" fill="url(#florGrad)" filter="url(#florGlow)" opacity="0.9"/>
+            <ellipse cx="21" cy="21" rx="8" ry="13" fill="url(#florGrad)" opacity="0.75" transform="rotate(-45,21,21)"/>
+            <ellipse cx="49" cy="21" rx="8" ry="13" fill="url(#florGrad)" opacity="0.75" transform="rotate(45,49,21)"/>
+            <ellipse cx="21" cy="49" rx="8" ry="13" fill="url(#florGrad)" opacity="0.75" transform="rotate(45,21,49)"/>
+            <ellipse cx="49" cy="49" rx="8" ry="13" fill="url(#florGrad)" opacity="0.75" transform="rotate(-45,49,49)"/>
+            <circle cx="35" cy="35" r="9" fill="#fff8e7" opacity="0.9"/>
+            <circle cx="35" cy="35" r="5" fill="#f5e6ca"/>
+        </svg>
+    </div>
+
+    <!-- CARTA PRINCIPAL -->
+    <div class="carta" id="cartaScroll">
+        <h1 class="titulo">6 Meses en el cielo a tu lado</h1>
+        <span class="corazon-titulo">💙🌸</span>
+
+        <!-- PINGÜINO + FLECHAS + DECORACIONES -->
+        <div class="pinguino-container">
+            <div class="hearts-layer">
+                <div class="heart-float"><svg viewBox="0 0 24 24" fill="#f8a5c2" opacity="0.55"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                <div class="heart-float"><svg viewBox="0 0 24 24" fill="#c39bd3" opacity="0.5"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                <div class="heart-float"><svg viewBox="0 0 24 24" fill="#f8a5c2" opacity="0.5"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                <div class="heart-float"><svg viewBox="0 0 24 24" fill="#81d4fa" opacity="0.5"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                <div class="heart-float"><svg viewBox="0 0 24 24" fill="#f8a5c2" opacity="0.55"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                <div class="heart-float"><svg viewBox="0 0 24 24" fill="#c39bd3" opacity="0.45"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                <div class="heart-float"><svg viewBox="0 0 24 24" fill="#81d4fa" opacity="0.5"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                <div class="heart-float"><svg viewBox="0 0 24 24" fill="#f8a5c2" opacity="0.5"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                <div class="heart-float"><svg viewBox="0 0 24 24" fill="#c39bd3" opacity="0.45"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                <div class="heart-float"><svg viewBox="0 0 24 24" fill="#81d4fa" opacity="0.5"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                <div class="heart-float"><svg viewBox="0 0 24 24" fill="#f8a5c2" opacity="0.5"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+                <div class="heart-float"><svg viewBox="0 0 24 24" fill="#c39bd3" opacity="0.45"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></div>
+            </div>
+
+            <svg class="pinguino-svg" viewBox="0 0 370 350" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <filter id="softShadow"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#00000015"/></filter>
+                    <filter id="chocoShadow"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#00000020"/></filter>
+                    <radialGradient id="plushBlack" cx="40%" cy="35%" r="62%"><stop offset="0%" stop-color="#4E4E54"/><stop offset="45%" stop-color="#323238"/><stop offset="100%" stop-color="#1A1A1E"/></radialGradient>
+                    <radialGradient id="plushWhite" cx="50%" cy="35%" r="60%"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="55%" stop-color="#F5F5F7"/><stop offset="100%" stop-color="#E2E2E6"/></radialGradient>
+                    <radialGradient id="plushOrange" cx="38%" cy="32%" r="65%"><stop offset="0%" stop-color="#FFC069"/><stop offset="50%" stop-color="#FF9E2C"/><stop offset="100%" stop-color="#E67300"/></radialGradient>
+                    <radialGradient id="plushFeet" cx="40%" cy="30%" r="60%"><stop offset="0%" stop-color="#FFAE42"/><stop offset="100%" stop-color="#E66800"/></radialGradient>
+                    <marker id="arrowPink" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#f8a5c2"/></marker>
+                    <marker id="arrowPurple" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#c39bd3"/></marker>
+                    <marker id="arrowBlue" markerWidth="10" markerHeight="10" refX="5" refY="5" orient="auto"><path d="M 0 0 L 10 5 L 0 10 Z" fill="#81d4fa"/></marker>
+                    <marker id="arrowGold" markerWidth="12" markerHeight="12" refX="6" refY="6" orient="auto"><path d="M 0 0 L 12 6 L 0 12 Z" fill="#d4845a"/></marker>
+                </defs>
+
+                <ellipse cx="160" cy="328" rx="95" ry="11" fill="#0000000D"/>
+
+                <!-- PINGÜINO -->
+                <path d="M 150 55 C 235 55 260 120 260 198 C 260 272 215 312 150 312 C 85 312 40 272 40 198 C 40 120 65 55 150 55 Z" fill="url(#plushBlack)" filter="url(#softShadow)"/>
+                <path d="M 150 95 C 215 95 240 140 240 205 C 240 262 205 298 150 298 C 95 298 60 262 60 205 C 60 140 85 95 150 95 Z" fill="url(#plushWhite)"/>
+                <path d="M 50 170 C 15 200 15 245 38 255 C 55 263 62 235 57 198 Z" fill="url(#plushBlack)" filter="url(#softShadow)"/>
+                <path d="M 250 170 C 285 200 285 245 262 255 C 245 263 238 235 243 198 Z" fill="url(#plushBlack)" filter="url(#softShadow)"/>
+                <ellipse cx="105" cy="308" rx="26" ry="12" fill="url(#plushFeet)"/>
+                <path d="M 89 312 Q 87 317 83 319 M 105 314 Q 105 320 105 322 M 121 312 Q 123 317 127 319" stroke="#C05010" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.6"/>
+                <ellipse cx="200" cy="308" rx="26" ry="12" fill="url(#plushFeet)"/>
+                <path d="M 184 312 Q 182 317 178 319 M 200 314 Q 200 320 200 322 M 216 312 Q 218 317 222 319" stroke="#C05010" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.6"/>
+                <circle cx="102" cy="148" r="12" fill="#151518"/>
+                <circle cx="98" cy="144" r="5" fill="white" opacity="0.95"/>
+                <circle cx="105" cy="151" r="2" fill="white" opacity="0.5"/>
+                <circle cx="198" cy="148" r="12" fill="#151518"/>
+                <circle cx="194" cy="144" r="5" fill="white" opacity="0.95"/>
+                <circle cx="201" cy="151" r="2" fill="white" opacity="0.5"/>
+                <ellipse cx="85" cy="166" rx="14" ry="8" fill="#FFB6C1" opacity="0.45"/>
+                <ellipse cx="215" cy="166" rx="14" ry="8" fill="#FFB6C1" opacity="0.45"/>
+                <path d="M 133 154 Q 150 143 167 154 Q 172 170 150 178 Q 128 170 133 154 Z" fill="url(#plushOrange)"/>
+                <ellipse cx="144" cy="152" rx="4" ry="2" fill="white" opacity="0.4"/>
+
+                <!-- Bordado I ❤️ You -->
+                <g transform="translate(110, 232)">
+                    <text x="0" y="16" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="800" fill="#4A3525" letter-spacing="1">I</text>
+                    <g transform="translate(18, 0)"><path d="M 10 4 C 10 -2 2 -2 2 4 C 2 10 10 15 10 17 C 10 15 18 10 18 4 C 18 -2 10 -2 10 4 Z" fill="#E84A5F" stroke="#C03546" stroke-width="1.2"/></g>
+                    <text x="44" y="16" font-family="'Segoe UI', Arial, sans-serif" font-size="18" font-weight="800" fill="#4A3525" letter-spacing="0.5">You</text>
+                </g>
+
+                <!-- FLECHAS ESPIRAL + ALEXANDRA -->
+                <g opacity="0.85">
+                    <path d="M 22 80 Q 12 58 30 38" fill="none" stroke="#f8a5c2" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowPink)"/>
+                    <path d="M 35 55 Q 55 28 88 22" fill="none" stroke="#c39bd3" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="6,3" marker-end="url(#arrowPurple)"/>
+                    <path d="M 285 58 Q 318 48 338 75" fill="none" stroke="#81d4fa" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="8,4" marker-end="url(#arrowBlue)"/>
+                    <path d="M 305 105 Q 345 125 348 168" fill="none" stroke="#f8a5c2" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrowPink)"/>
+                    <path d="M 325 188 Q 348 210 315 238" fill="none" stroke="#d4845a" stroke-width="3" stroke-linecap="round" marker-end="url(#arrowGold)"/>
+                    <text x="12" y="33" font-family="'Dancing Script', cursive" font-size="16" fill="#d4845a" font-weight="700" transform="rotate(-15, 12, 33)">Alexandra</text>
+                    <text x="300" y="52" font-family="'Dancing Script', cursive" font-size="13" fill="#c39bd3" font-weight="600" transform="rotate(20, 300, 52)">💫</text>
+                    <text x="340" y="178" font-family="'Dancing Script', cursive" font-size="14" fill="#81d4fa" font-weight="600" transform="rotate(10, 340, 178)">✨</text>
+                </g>
+
+                <!-- Chocolate Hershey's -->
+                <g transform="translate(248, 158) rotate(-12)" filter="url(#chocoShadow)">
+                    <rect x="0" y="0" width="12" height="85" fill="#5BAAD8" rx="2"/>
+                    <rect x="12" y="0" width="76" height="85" fill="#FFFEF8" stroke="#E0D8C0" stroke-width="0.8"/>
+                    <rect x="88" y="0" width="12" height="85" fill="#5BAAD8" rx="2"/>
+                    <text x="50" y="28" font-family="'Arial Black', sans-serif" font-size="9" font-weight="900" fill="#3C1A0E" text-anchor="middle">HERSHEY'S</text>
+                    <text x="50" y="40" font-family="'Segoe UI', sans-serif" font-size="5" font-weight="700" fill="#4A9EC8" text-anchor="middle">COOKIES 'N' CREME</text>
+                    <text x="50" y="55" font-family="'Segoe UI', sans-serif" font-size="3.5" font-weight="500" fill="#4A9EC8" text-anchor="middle">Chocolate blanco</text>
+                    <text x="50" y="63" font-family="'Segoe UI', sans-serif" font-size="3.5" font-weight="500" fill="#4A9EC8" text-anchor="middle">con galletas</text>
+                </g>
+
+                <!-- Helado de Oreo -->
+                <g transform="translate(10, 198)" filter="url(#chocoShadow)">
+                    <path d="M 18 30 L 8 70 L 28 70 Z" fill="#D4A055" stroke="#B8863C" stroke-width="1.5"/>
+                    <line x1="10" y1="40" x2="26" y2="40" stroke="#B8863C" stroke-width="0.8" opacity="0.6"/>
+                    <line x1="11" y1="48" x2="25" y2="48" stroke="#B8863C" stroke-width="0.8" opacity="0.6"/>
+                    <line x1="13" y1="56" x2="23" y2="56" stroke="#B8863C" stroke-width="0.8" opacity="0.6"/>
+                    <circle cx="18" cy="20" r="16" fill="#FFFEF5"/>
+                    <circle cx="12" cy="14" r="2.8" fill="#2C1810" opacity="0.75"/>
+                    <circle cx="22" cy="12" r="2.2" fill="#1A0E08" opacity="0.8"/>
+                    <circle cx="15" cy="24" r="3" fill="#2C1810" opacity="0.7"/>
+                    <circle cx="25" cy="20" r="2.5" fill="#1A0E08" opacity="0.75"/>
+                    <circle cx="10" cy="22" r="2" fill="#2C1810" opacity="0.7"/>
+                    <circle cx="20" cy="28" r="2.8" fill="#1A0E08" opacity="0.7"/>
+                </g>
+
+                <!-- Roll de canela -->
+                <g transform="translate(25, 275)" filter="url(#chocoShadow)">
+                    <circle cx="25" cy="20" r="20" fill="#D4A055" stroke="#8B5E3C" stroke-width="1.5"/>
+                    <path d="M 25 20 Q 35 15 38 22 Q 42 32 28 35 Q 12 38 10 25 Q 8 10 25 8 Q 42 6 45 20" fill="none" stroke="#5C2E18" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+                    <path d="M 8 15 Q 12 5 25 6 Q 38 5 42 15 Q 45 22 40 28 Q 35 32 25 32 Q 15 32 10 28 Q 5 22 8 15 Z" fill="white" opacity="0.7"/>
+                    <path d="M 10 18 Q 8 25 12 28 Q 16 22 14 18" fill="white" opacity="0.6"/>
+                    <path d="M 38 16 Q 42 24 38 30 Q 34 24 36 16" fill="white" opacity="0.55"/>
+                </g>
+
+                <!-- Brillos decorativos -->
+                <circle cx="75" cy="120" r="2" fill="white" opacity="0.6"/>
+                <circle cx="260" cy="110" r="2.5" fill="white" opacity="0.5"/>
+                <circle cx="40" cy="230" r="1.8" fill="white" opacity="0.5"/>
+                <circle cx="300" cy="250" r="2" fill="white" opacity="0.55"/>
+                <circle cx="70" cy="280" r="1.5" fill="white" opacity="0.45"/>
+            </svg>
+        </div>
+
+        <p class="scroll-hint">📜 Sigue bajando... 📜</p>
+
+        <!-- MENSAJE PRINCIPAL -->
+        <div class="mensaje-wrapper">
+            <div class="mensaje">
+                <p>Holisss mi niña hermosa,</p>
+                <p>Hoy es un día muy especial mi preciosa, hoy cumplimos 6 mesesitosss estoy muy feliz por compartir mi vida contigooo, eres todo lo que más deseo, eres mi todo, mi mundito hermoso, mi florecita divina.</p>
+                <p>Hace 6 mesesitosss nos dimos ese beshito que unió nuestras vidas, quiero estar a tu lado chiempreee, te necesito conmigooo, quiero tener contigo una hermosa familia, quiero que seas la madre de nuestros hijitosss, ya verás que serán igualitos a tii, tú serás la artista hermosaaa.</p>
+                <p>Gracias mi preciosura hermosa, gracias por compartirme tus experiencias y tu vida, me encanta cuando me hablas de cómo te fue tu día y cosas de tiii, gachas por estar para mi cuando más lo necesité, no sabes las veces que la estaba pasando mal y con solo leer tus mensajes me alegrabas el día.</p>
+                <p>Te amo tantooo mi preciosura hermosa, te amo tanto que no te voy a dejar sola nuncaa, no pasarás nada tú solita, lo haremos juntitos y lograremos cosas increíbles unidos.</p>
+                <p>Me encanta cuando te veo, me encanta sentirte a mi lado, incluso cuando hablamos por mensaje te siento genuinamente aquí conmigo. Si hay algo que me encanta, es verte sonreír, haría lo que fuera para verte siempre sonriendo y siendo tu misma, me encanta cuando haces arte, lo haces de muchas formas y me encanta verte cuando estás más creativa que nunca.</p>
+                <p>Y por eso mismo también me gusta llevarte regalitos, y aunque actualmente ya no nos veremos tanto mis detallitos no te van a faltar nunca, pues no sabes lo muy feliz que me siento cuando veo que se te iluminan los ojitos cuando te llevo algo. Me acuerdo de ti cada que veo uno de tus postres favoritos y por eso mismo me gusta llevártelos pues significan mucho más cuando te veo contenta con ellos.</p>
+                <p>Te amo tanto mi niña, jamás lo olvides, jamás olvides lo muchito que te ama tú lobito, te amo muchismooo, quiero formar contigo una hermosa y gran familia, te quiero a ti, te necesito conmigo.</p>
+                <p>Lo eres todo para mí, eres mi hermosa estrellita, mi florecita preciosa, estoy muy orgulloso de ti mi niña, eres muy fuerteee, una guerrera, jamás dudes de tii, créeme que eres capaz de muchoo, me encantas mi niña hermosa, soy tu admirador número uno, eres mi estrellita que me guía siempre, te llevo conmigo a todos lados, te amo muchooo.</p>
+                <p>Amo la niña que eres, amo a la niña interior que tienes, te amo a ti mi preciosura hermosa, nunca te vayas de mi lado, eres la dueña de mi corazoncito, eres la mujer que tanto amo.</p>
+                <p>No te vayas de mi, te necesito, te cuidaré siempre 💞💗</p>
+                <p class="firma">TE AMO MUCHISIMOOO JAMAS LO OLVIDES,<br>Tu lobito 🐺</p>
+                <span class="corazon-sello">💙</span>
+            </div>
+
+            <!-- Botella Fuze Tea -->
+            <svg class="botella-deco" viewBox="0 0 70 200" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <linearGradient id="vidrio" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#ffffff" stop-opacity="0.5"/><stop offset="25%" stop-color="#ffffff" stop-opacity="0.1"/><stop offset="50%" stop-color="#ffffff" stop-opacity="0.03"/><stop offset="75%" stop-color="#ffffff" stop-opacity="0.15"/><stop offset="100%" stop-color="#ffffff" stop-opacity="0.45"/></linearGradient>
+                    <linearGradient id="teColor" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#c8923a" stop-opacity="0.7"/><stop offset="100%" stop-color="#7a4e1f" stop-opacity="0.9"/></linearGradient>
+                </defs>
+                <ellipse cx="35" cy="195" rx="18" ry="3.5" fill="#00000010"/>
+                <rect x="8" y="40" width="54" height="150" rx="12" fill="url(#vidrio)" stroke="#bbbbbb" stroke-width="1.2"/>
+                <rect x="10" y="68" width="50" height="120" rx="10" fill="url(#teColor)"/>
+                <rect x="20" y="18" width="30" height="24" rx="5" fill="url(#vidrio)" stroke="#bbbbbb" stroke-width="1.2"/>
+                <rect x="18" y="5" width="34" height="15" rx="6" fill="#9b59b6" stroke="#7d3c98" stroke-width="1.2"/>
+                <rect x="9" y="48" width="52" height="50" rx="6" fill="#2d8a4e" stroke="#1e6b37" stroke-width="1.2"/>
+                <text x="35" y="67" font-family="'Segoe UI', sans-serif" font-size="8" font-weight="900" fill="white" text-anchor="middle">FUZE</text>
+                <text x="35" y="77" font-family="'Segoe UI', sans-serif" font-size="7" font-weight="700" fill="#d4f5d4" text-anchor="middle">TEA</text>
+                <text x="35" y="89" font-family="'Segoe UI', sans-serif" font-size="4.5" font-weight="500" fill="#c8e8c8" text-anchor="middle">con té negro</text>
+            </svg>
+        </div>
+
+        <!-- SECCIONES REVELABLES CON SIGNIFICADOS REALES -->
+        <div class="seccion-revelable" id="seccion1">
+            <div class="detalle-card">
+                <p><span class="icono">🍫</span> <strong>Hershey's Cookies 'n' Creme</strong></p>
+                <p>Tu chocolate favorito, cada que lo veo me acuerdo de ti, y siempre que puedo, me gusta llevártelo para ver esa sonrisa tuya que tanto me gusta ver. Me encanta darte detallitos 💕</p>
+            </div>
+        </div>
+
+        <div class="seccion-revelable" id="seccion2">
+            <div class="detalle-card">
+                <p><span class="icono">🍦</span> <strong>Helado de Oreo</strong></p>
+                <p>Porque sé que te encanta, recuerdo cuando me dijiste que querías uno, cuando hiciste la lista de cosas que te gustaban y lo mencionaste. Desde entonces lo tengo grabado y quiero invitarte una nieve y mientras te la comes llenarte de beshitos y cariñitosss.</p>
+            </div>
+        </div>
+
+        <div class="seccion-revelable" id="seccion3">
+            <div class="detalle-card">
+                <p><span class="icono">🍥</span> <strong>Cinnamon Roll</strong></p>
+                <p>Uno de tus postres favoritos, así como tu personaje favorito. Me acuerdo de ti y de lo mucho que te gusta. Siempre que escucho cinnamon roll pienso en ti, en lo mucho que deseo tenerte a mi lado y también de nuestro hijito Chile Morrón, jjsjs nuestro Cinnamon, nuestra gran familia. Te amo tantooo.</p>
+            </div>
+        </div>
+
+        <div class="seccion-revelable" id="seccion4">
+            <div class="detalle-card">
+                <p><span class="icono">🍵</span> <strong>Fuze Tea</strong></p>
+                <p>Vaya, es ese tecito que siempre que lo veo me recuerda a ti. Bueno, siendo honesto cada que veo algo que te gusta de inmediato pienso en llevártelo y así verte sonreír muchitoo. Ese tecito es especial porque recuerdo lo feliz que te vi cuando te lo di.</p>
+            </div>
+        </div>
+
+        <div class="seccion-revelable" id="seccion5">
+            <div class="detalle-card">
+                <p><span class="icono">🐧</span> <strong>Alexandra, nuestro pingüino</strong></p>
+                <p>El peluche que te regalé, nuestra primer hijita. Te lo di porque me llegó a recordar a ti, por eso me esforcé en poder dártelo. Sinceramente el sentimiento que me dio al verte con Alexandra fue indescriptible. Creo que no te diste cuenta pero casi lloraba de la emoción. Incluso ahora mismo tengo los ojos llorosos de recordar ese momento. Me encanta verte feliz.</p>
+            </div>
+        </div>
+
+        <div class="fecha">★ 6 MESES EN EL CIELO A TU LADO ★</div>
+    </div>
+
+    <script>
+        const carta = document.getElementById('cartaScroll');
+        const secciones = document.querySelectorAll('.seccion-revelable');
+        const flor = document.getElementById('florMagica');
+
+        function checkScroll() {
+            const triggerBottom = carta.scrollTop + carta.clientHeight - 80;
+            secciones.forEach(seccion => {
+                if (triggerBottom > seccion.offsetTop) seccion.classList.add('visible');
+            });
+            const scrollPercentage = (carta.scrollTop + carta.clientHeight) / carta.scrollHeight;
+            if (scrollPercentage > 0.7) flor.classList.add('visible');
+            else flor.classList.remove('visible');
+        }
+
+        carta.addEventListener('scroll', checkScroll);
+        window.addEventListener('load', checkScroll);
+    </script>
+</body>
+</html>
